@@ -1,0 +1,5 @@
+.DS_Store
+# 暂不提交 upscayl 二进制文件，通常 GitHub 仓库不推荐包含大文件
+# upscayl
+# 临时文件
+*_temp.*
