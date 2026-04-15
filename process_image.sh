@@ -11,7 +11,7 @@ fi
 
 process_file() {
   local INPUT_PATH="$1"
-  
+
   # 去除拖入路径可能带有的引号（macOS 拖入文件到终端会自动加引号/转义字符）
   # 先处理两端的单引号或双引号
   INPUT_PATH="${INPUT_PATH%\'}"
@@ -35,14 +35,14 @@ process_file() {
   extension="${filename##*.}"
   filename_no_ext="${filename%.*}"
   input_dir=$(dirname "$INPUT_PATH")
-  
+
   # 定义输出路径（默认在原图目录下）
   OUTPUT_PATH="${input_dir}/${filename_no_ext}_processed.${extension}"
   TEMP_PATH="${input_dir}/${filename_no_ext}_temp.${extension}"
 
   echo "--------------------------------------------------"
   echo "🚀 开始处理: $filename"
-  
+
   # Step 1: 去水印
   echo "🎨 正在去除水印..."
   pnpm dlx @pilio/gemini-watermark-remover remove "$INPUT_PATH" --output "$TEMP_PATH"
@@ -53,8 +53,8 @@ process_file() {
   fi
 
   # Step 2: 增强图片
-  echo "🔍 正在增强清晰度 (digital-art-4x)..."
-  "$UPSCAYL_CMD" run -i "$TEMP_PATH" -o "$OUTPUT_PATH" -n digital-art-4x
+  echo "🔍 正在增强清晰度 (默认)..."
+  "$UPSCAYL_CMD" run -i "$TEMP_PATH" -o "$OUTPUT_PATH"
 
   if [ $? -ne 0 ]; then
     echo "❌ 失败: 图片增强过程出错。"
@@ -78,7 +78,7 @@ else
   # 交互模式：方便用户打开终端后直接拖入
   echo "💡 提示：请直接将图片拖入此窗口，然后按回车 (Enter) 开始处理。"
   echo "（可以一次拖入一张，完成后继续拖入；输入 'exit' 或按 Ctrl+C 退出）"
-  
+
   while true; do
     read -p "📂 请拖入图片路径: " drag_input
     if [[ "$drag_input" == "exit" || "$drag_input" == "quit" ]]; then
